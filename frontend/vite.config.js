@@ -1,3 +1,4 @@
+import process from 'node:process'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -9,7 +10,7 @@ export default defineConfig({
     host: '0.0.0.0',
     proxy: {
       '/api':  {
-        target: 'http://backend:8000',
+        target: process.env.SHOP_API_ORIGIN || 'http://backend:8000',
       },
     },
   },

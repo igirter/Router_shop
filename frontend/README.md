@@ -1,16 +1,14 @@
-# React + Vite
+# Router Shop storefront
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and Vite client for the [Router Shop API](../README.md#api). The catalog loads products from the API, and the order form posts the selected product and delivery details to `/api/checkouts`.
 
-Currently, two official plugins are available:
+For the storefront with its API and broker, follow the [Compose instructions](../README.md#run-locally). To work on the frontend separately, use Node.js 24 and run these commands from this directory:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm ci
+npm run lint
+npm run build
+SHOP_API_ORIGIN=http://127.0.0.1:8080 npm run dev -- --host 127.0.0.1
+```
 
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+The last command expects a running API at the specified origin. Vite proxies requests under `/api` there. Inside Compose, the default origin is `http://backend:8000`. A standalone production deployment needs its own reverse proxy for `/api`.

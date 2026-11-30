@@ -1,6 +1,6 @@
 import './App.css'
-import { Header } from './components/Header/Header'
-import { Hero } from './components/Hero/Hero'
+import { Header } from './components/header/header'
+import { Hero } from './components/hero/hero'
 import { Catalog } from './components/Catalog/Catalog'
 import { useEffect, useState } from 'react'
 

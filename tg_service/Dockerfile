@@ -8,6 +8,4 @@ RUN pip install --no-cache-dir -r req.txt
 
 COPY src .
 
-COPY tg_service.db .
-
 CMD ["python", "main.py"]
